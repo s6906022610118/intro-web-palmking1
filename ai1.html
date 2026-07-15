@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+    index.html
+    ไฟล์นี้แยก CSS ออกไปอยู่ที่ style.css แล้ว
+    (เดิม CSS อยู่ใน <style> รวมในไฟล์เดียวกัน)
+
+    การแยกไฟล์แบบนี้มีข้อดีคือ:
+    1. HTML อ่านง่ายขึ้น เพราะโฟกัสแค่ "โครงสร้าง/เนื้อหา"
+    2. CSS นำไปใช้ซ้ำกับหน้าอื่นได้ (ถ้ามีหลายหน้า)
+    3. Browser cache ไฟล์ .css ไว้ได้ โหลดหน้าอื่นครั้งต่อไปเร็วขึ้น
+-->
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdTech - เรียนรู้สิ่งใหม่ได้ทุกวัน</title>
+
+    <!-- เชื่อมไฟล์ CSS ภายนอกเข้ามา แทนการเขียน <style> ในไฟล์เดียวกัน -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         1) NAVBAR
+         โครงสร้าง: <nav> -> โลโก้ + <ul> รายการเมนู
+         การจัดตำแหน่ง (ซ้าย-ขวา, sticky) ถูกควบคุมด้วย CSS class .navbar
+    ============================================================= -->
+    <nav class="navbar">
+        <div class="logo">EdTech</div>
+        <ul class="nav-links">
+            <li><a href="#home">หน้าแรก</a></li>
+            <li><a href="#courses">คอร์สเรียน</a></li>
+            <li><a href="#contact">ติดต่อเรา</a></li>
+        </ul>
+    </nav>
+
+    <!-- ============================================================
+         2) HERO SECTION
+         โครงสร้าง: <header> แบ่งเป็น 2 ส่วนย่อยด้วย Flexbox (ดูใน CSS .hero)
+         - .hero-content : ข้อความหัวเรื่อง + ปุ่ม CTA (Call To Action)
+         - .hero-image   : รูปภาพประกอบ
+    ============================================================= -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>พัฒนาทักษะแห่งอนาคต ด้วยตัวคุณเอง</h1>
+            <p>รวมคอร์สออนไลน์ด้านการเขียนโปรแกรมและการออกแบบระดับมืออาชีพ เรียนได้ทุกที่ ทุกเวลา ไม่มีวันหมดอายุ</p>
+            <!-- ปุ่มลิงก์ไปยัง section #courses ด้านล่าง (anchor link ภายในหน้าเดียวกัน) -->
+            <a href="#courses" class="btn">ดูคอร์สทั้งหมด</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&auto=format&fit=crop"
+                 alt="คนกำลังเรียนรู้ออนไลน์">
+        </div>
+    </header>
+
+    <!-- ============================================================
+         3) COURSES SECTION (แสดงการ์ดคอร์สแบบ Grid)
+         โครงสร้าง: <section> -> หัวข้อ + <div class="course-grid">
+         ในนั้นมี <article class="course-card"> ซ้ำกัน 3 ใบ
+         การ์ดแต่ละใบ = 1 รูป + 1 กล่องข้อความ (course-info)
+    ============================================================= -->
+    <section class="courses" id="courses">
+        <h2 class="section-title">คอร์สแนะนำยอดนิยม</h2>
+
+        <div class="course-grid">
+
+            <!-- Course Card 1 -->
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1545670723-196ed0954986?w=400&auto=format&fit=crop"
+                     alt="Web Development Course">
+                <div class="course-info">
+                    <h3>Basic Web Development</h3>
+                    <p>เรียนรู้ HTML, CSS และพื้นฐานเว็บดีไซน์สำหรับผู้เริ่มต้นแบบไม่มีพื้นฐาน</p>
+                    <a href="#" class="btn">รายละเอียด</a>
+                </div>
+            </article>
+
+            <!-- Course Card 2 -->
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=400&auto=format&fit=crop"
+                     alt="UI/UX Design Course">
+                <div class="course-info">
+                    <h3>UI/UX Design Basics</h3>
+                    <p>ออกแบบหน้าตาเว็บไซต์และแอปพลิเคชันให้ตอบโจทย์ผู้ใช้งานและดูสวยงาม</p>
+                    <a href="#" class="btn">รายละเอียด</a>
+                </div>
+            </article>
+
+            <!-- Course Card 3 -->
+            <article class="course-card">
+                <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&auto=format&fit=crop"
+                     alt="Python Course">
+                <div class="course-info">
+                    <h3>Python for Data Science</h3>
+                    <p>เริ่มต้นก้าวสู่สายงาน Data ด้วยการวิเคราะห์ข้อมูลด้วยภาษา Python</p>
+                    <a href="#" class="btn">รายละเอียด</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ============================================================
+         4) CONTACT SECTION (ฟอร์มติดต่อ/สมัครรับข่าวสาร)
+         โครงสร้าง: <section> -> <form> -> กลุ่ม label+input (.form-group) x3
+         onsubmit ด้านล่างเป็นการ "จำลอง" การส่งฟอร์ม (ยังไม่ได้เชื่อม backend จริง)
+    ============================================================= -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">รับข่าวสารและส่วนลดพิเศษ</h2>
+
+        <form class="contact-form" action="#" method="POST"
+              onsubmit="event.preventDefault(); alert('ระบบส่งข้อมูล (จำลอง) สำเร็จ!');">
+
+            <div class="form-group">
+                <label for="name">ชื่อ-นามสกุล</label>
+                <input type="text" id="name" name="name" placeholder="กรุณากรอกชื่อของคุณ" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">อีเมล</label>
+                <input type="email" id="email" name="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">คอร์สที่สนใจเพิ่มเติม</label>
+                <textarea id="message" name="message" rows="4"
+                          placeholder="บอกเราหน่อยว่าคุณอยากเรียนคอร์สไหนในอนาคต..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-submit">ลงทะเบียนรับข่าวสาร</button>
+        </form>
+    </section>
+
+    <!-- ============================================================
+         5) FOOTER
+    ============================================================= -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#home">หน้าแรก</a> |
+            <a href="#courses">คอร์สเรียน</a> |
+            <a href="#contact">ติดต่อเรา</a>
+        </div>
+        <p>&copy; 2026 EdTech Learning Platform. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
